@@ -61,3 +61,19 @@ Format:
         "access_token" : null 
         "status": 401
     }
+
+###Invalid (406)
+
+Występuje, gdy nie są spełnione wymogi walidacji, np
+
+    {
+        "message": "List cannot be saved - please, review the errors below.",
+        "list": {
+            "errors": {
+                "title": [
+                    "can't be blank",
+                    "has already been taken, but 'List 2 is available'
+                ]
+            }   
+        } 
+    }
