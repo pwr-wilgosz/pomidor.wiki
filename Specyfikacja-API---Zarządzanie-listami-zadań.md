@@ -80,7 +80,7 @@ Wymagane argumenty
 
 ## Tworzenie listy
 
-    POST http://designflow.com/posts.json
+    POST http://tomato-cal.herokuapp.com/lists.json
 
 Wymagane argumenty
 
