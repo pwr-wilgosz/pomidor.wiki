@@ -24,18 +24,11 @@ Wymagane argumenty
             "lists": [
                 {
                     "id": 1,
-                    "title": "This is sample list",
+                    "user_id": 1,
+                    "name": "This is sample list",
+                    "identifier": "serv_cklsjef323sd3"
                     "created_at": "2013-05-30T13:47:41Z",
-                    "status": "published",
-                    "tasks": [
-                      {
-                        "id: 1,
-                        "title: "Task 1",
-                        "description": "Sample Text"
-                        "start_time": "1-01-2015",
-                        "end_time": "11-11-2015
-                      }
-                    ]
+                    "updated_at": "2013-05-30T13:47:41Z"
                 }
             ]
         }
@@ -62,16 +55,21 @@ Wymagane argumenty
             "list":
                 {
                     "id": 1,
-                    "title": "This is sample list",
+                    "user_id": 1,
+                    "name": "This is sample list",
+                    "identifier": "serv_cklsjef323sd3"
                     "created_at": "2013-05-30T13:47:41Z",
-                    "status": "published",
+                    "updated_at": "2013-05-30T13:47:41Z"
                     "tasks": [
                       {
                         "id: 1,
                         "title: "Task 1",
-                        "description": "Sample Text"
-                        "start_time": "1-01-2015",
-                        "end_time": "11-11-2015
+                        "identifier": "serv_cklsjef323sd3",
+                        "description": "Sample Text",
+                        "priority": 3,
+                        "duration": 2, 
+                        "position_x": 12,
+                        "position_y": 84
                       }
                     ]
                 }
@@ -97,13 +95,15 @@ Wymagane argumenty
 
 * Correct (200)
 
-        {
-              "message": "Congratulations! You have added a new Post: %{name}",
+            {
+                "message": "Congratulations! You have added a new List: %{name}",
                 {
                     "id": 1,
-                    "title": "This is sample list",
+                    "user_id": 1,
+                    "name": "This is sample list",
+                    "identifier": "serv_cklsjef323sd3"
                     "created_at": "2013-05-30T13:47:41Z",
-                    "status": "published",
+                    "updated_at": "2013-05-30T13:47:41Z"
                     "tasks": []
                 }
-        }
+            }
