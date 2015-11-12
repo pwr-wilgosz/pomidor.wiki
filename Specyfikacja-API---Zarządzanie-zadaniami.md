@@ -23,14 +23,17 @@ Wymagane argumenty
         {
             "tasks_count": 9,
             "tasks": [
-              {
-                "id: 1,
-                "title: "Task 1",
-                "description": "Sample Text"
-                "start_time": "1-01-2015",
-                "end_time": "11-11-2015
-              }
-            ]
+                      {
+                        "id: 1,
+                        "title: "Task 1",
+                        "identifier": "serv_cklsjef323sd3",
+                        "description": "Sample Text",
+                        "priority": 3,
+                        "duration": 2, 
+                        "position_x": 12,
+                        "position_y": 84
+                      }
+                    ]        
         }
 
 ### Pobranie pojedynczego zadania:
@@ -54,13 +57,16 @@ Wymagane argumenty
 
         {
             "task": [
-                  {
-                    "id: 1,
-                    "title: "Task 1",
-                    "description": "Sample Text"
-                    "start_time": "1-01-2015",
-                    "end_time": "11-11-2015
-                  }
+                      {
+                        "id: 1,
+                        "title: "Task 1",
+                        "identifier": "serv_cklsjef323sd3",
+                        "description": "Sample Text",
+                        "priority": 3,
+                        "duration": 2, 
+                        "position_x": 12,
+                        "position_y": 84
+                      }
             ]
         }
 
@@ -85,12 +91,15 @@ Wymagane argumenty
 * Correct (200)
 
         {
-              "message": "Congratulations! You have added a new task: %{name}",
-                {
-                    "id: 1,
-                    "title: "Task 1",
-                    "description": "Sample Text"
-                    "start_time": "1-01-2015",
-                    "end_time": "11-11-2015                
-                }
+                      "message": "Congratulations! You have added a new task: %{name}",
+                      {
+                        "id: 1,
+                        "title: "Task 1",
+                        "identifier": "serv_cklsjef323sd3",
+                        "description": "Sample Text",
+                        "priority": 3,
+                        "duration": 2, 
+                        "position_x": 12,
+                        "position_y": 84
+                      }
         }
