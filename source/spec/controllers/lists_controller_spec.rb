@@ -7,7 +7,7 @@ RSpec.describe ListsController, type: :controller do
   describe "GET #index" do
     context "should return lists from first page" do
       before do
-        5.times { user.lists.create(FactoryGirl.attributes_for(:list)) }
+        5.times { create :list, user: user }
         get :index, access_token: "wrong_token", page: 1, per_page: 2, format: :json
       end
 

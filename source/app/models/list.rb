@@ -3,6 +3,7 @@ class List < ActiveRecord::Base
   has_many :tasks
   validates :name, presence: true
 
+  include WithIdentifier
 
   def to_s
     name

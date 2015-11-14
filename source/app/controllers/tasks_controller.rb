@@ -1,10 +1,12 @@
 class TasksController < ApplicationController
+  load_resource :list
+  load_resource :task, through: :list
   before_action :set_task, only: [:show, :edit, :update, :destroy]
 
   respond_to :html
 
   def index
-    @tasks = Task.all
+    @tasks = @list.tasks.all
     respond_with(@tasks)
   end
 
@@ -13,7 +15,7 @@ class TasksController < ApplicationController
   end
 
   def new
-    @task = Task.new
+    @task = @list.tasks.new
     respond_with(@task)
   end
 

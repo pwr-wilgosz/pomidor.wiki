@@ -1,11 +1,11 @@
-= simple_form_for(@task) do |f|
+= simple_form_for([@list, @task]) do |f|
   = f.error_notification
 
   .form-inputs
     = f.input :name
-    = f.association :list
+    = f.association :list, as: :hidden
     = f.input :duration
-    = f.input :priority
+    = f.input :priority, as: :select, collection: Task::PRIORITIES, include_blank: false
 
   .form-actions
     = f.button :submit
