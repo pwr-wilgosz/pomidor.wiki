@@ -1,4 +1,5 @@
 class ListsController < ApplicationController
+  load_resource :list
   # before_filter :restrict_access, only: [:create, :update]
 
   def index

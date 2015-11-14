@@ -2,10 +2,14 @@
   = f.error_notification
 
   .form-inputs
-    = f.input :name
-    = f.association :list, as: :hidden
-    = f.input :duration
-    = f.input :priority, as: :select, collection: Task::PRIORITIES, include_blank: false
+    .input-group
+      = f.input :name
+
+    .input-group
+      = f.input :duration
+
+    .input-group
+      = f.input :priority, as: :select, collection: Task::PRIORITIES, include_blank: false
 
   .form-actions
-    = f.button :submit
+    = f.button :submit, class: 'btn btn-primary'
