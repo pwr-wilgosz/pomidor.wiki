@@ -11,8 +11,10 @@ class ListsController < ApplicationController
   end
 
   def show
-    @list = List.find(params[:id])
-
+    @q1_tasks = @list.tasks.quarter1
+    @q2_tasks = @list.tasks.quarter2
+    @q3_tasks = @list.tasks.quarter3
+    @q4_tasks = @list.tasks.quarter4
     respond_to do |format|
       format.html
       format.json { render json: @list }

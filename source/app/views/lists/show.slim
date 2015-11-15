@@ -2,6 +2,34 @@
 
 h3 = @list.name
 
+.row
+  .col-lg-12.matrix-wrapper
+    .row
+      #quarter-1.col-lg-6.matrix-quarter
+        - @q1_tasks.each do |task|
+          .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+              span class="label label-#{Task.random_label}"
+                = task.name
+
+      #quarter-2.col-lg-6.matrix-quarter
+        - @q2_tasks.each do |task|
+          .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            span class="label label-#{Task.random_label}"
+              = task.name
+
+    .row
+      #quarter-3.col-lg-6.matrix-quarter
+        - @q3_tasks.each do |task|
+          .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            span class="label label-#{Task.random_label}"
+              = task.name
+
+      #quarter-4.col-lg-6.matrix-quarter
+        - @q4_tasks.each do |task|
+          .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            span class="label label-#{Task.random_label}"
+              = task.name
+
+
+
 ul
-  - @list.tasks.each do |task|
-    li = link_to task.name, task
