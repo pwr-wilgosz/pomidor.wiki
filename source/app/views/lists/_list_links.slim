@@ -9,4 +9,5 @@
         = link_to 'Anuluj', lists_path, class: 'btn btn-danger'
       - else
         = link_to "Edytuj", edit_list_path(@list), class: 'btn btn-info'
-        = link_to "Usuń", list_path(@list), method: :delete, class: 'btn btn-danger', data: {confirm: "Na pewno usunąć listę wraz z wszystkimi zadaniami?"}
+        = link_to "Usuń", list_path(@list), class: 'btn btn-danger', data: {confirm: "Na pewno usunąć listę wraz z wszystkimi zadaniami?"}, method: :delete
+

@@ -7,6 +7,11 @@ class TasksController < ApplicationController
 
   def index
     @tasks = @list.tasks.all
+    @q1_tasks = @list.tasks.quarter1
+    @q2_tasks = @list.tasks.quarter2
+    @q3_tasks = @list.tasks.quarter3
+    @q4_tasks = @list.tasks.quarter4
+
     respond_with(@tasks)
   end
 
@@ -23,14 +28,14 @@ class TasksController < ApplicationController
   end
 
   def create
-    @task = Task.new(task_params)
+    @task = @list.tasks.new(task_params)
     @task.save
-    respond_with(@task)
+    respond_with(@task, location: @list)
   end
 
   def update
     @task.update(task_params)
-    respond_with(@task)
+    respond_with(@task, location: @list)
   end
 
   def destroy
@@ -44,6 +49,6 @@ class TasksController < ApplicationController
     end
 
     def task_params
-      params.require(:task).permit(:name, :list_id, :duration, :priority)
+      params.require(:task).permit(:name, :list_id, :duration, :priority, :x, :y)
     end
 end
