@@ -3,14 +3,7 @@ class ListsController < ApplicationController
   # before_filter :restrict_access, only: [:create, :update]
 
   def index
-    if params[:per_page].present? && params[:page].present?
-      offset = params[:per_page].to_i * (params[:page].to_i - 1)
-    else
-      params[:per_page] = 10
-      params[:page] = 0
-    end
-    @lists = List.all.offset(offset).limit(params[:per_page])
-
+    @lists = @lists.page(current_page).per(per_page)
     respond_to do |format|
       format.html
       format.json { render json: @lists }
