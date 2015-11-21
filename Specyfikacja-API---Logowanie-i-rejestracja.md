@@ -2,7 +2,7 @@
 
 ### Logowanie
 
-    POST http://tomato-cal.herokuapp.com/api/login
+    POST http://tomato-cal.herokuapp.com/login
 
 **Wymagane parametry:**
 
