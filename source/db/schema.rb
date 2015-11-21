@@ -31,13 +31,13 @@ ActiveRecord::Schema.define(version: 20151115133008) do
   create_table "tasks", force: :cascade do |t|
     t.string   "name"
     t.integer  "list_id"
-    t.integer  "duration"
     t.integer  "priority"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string   "identifier"
     t.integer  "x"
     t.integer  "y"
+    t.integer  "duration"
   end
 
   add_index "tasks", ["list_id"], name: "index_tasks_on_list_id"

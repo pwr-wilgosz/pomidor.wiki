@@ -1,12 +1,14 @@
 class ListsController < ApplicationController
-  load_resource :list
-  # before_filter :restrict_access, only: [:create, :update]
+  before_action :edit
+  load_and_authorize_resource :list
 
   def index
+    @lists = @lists.where(user_id: current_user)
+    lists_count = @lists.count
     @lists = @lists.page(current_page).per(per_page)
     respond_to do |format|
       format.html
-      format.json { render json: @lists }
+      format.json { render json: { lists_count: lists_count, lists: @lists } }
     end
   end
 
@@ -29,14 +31,14 @@ class ListsController < ApplicationController
   end
 
   def create
-    @list = List.create(list_params)
+    @list = current_user.create_list(list_params)
     # @list.update_attributes(user_id: ApiKey.find_by_access_token(params[:access_token]).user.id)
 
     respond_with @list, serializer: ListSerializer
   end
 
   def update
-    @list = List.find(params[:id]).update(title: params[:title])
+    @list.update_attributes(list_params)
 
     respond_with @list, serializer: ListSerializer
   end
@@ -50,15 +52,5 @@ class ListsController < ApplicationController
 
   def list_params
     params.require(:list).permit(:name)
-  end
-
-  def restrict_access
-    # api_key = ApiKey.find_by_access_token(params[:access_token])
-
-    # if params[:id].present?
-    #   head :unauthorized unless api_key && List.find(params[:id]).user.api_key.access_token == params[:access_token]
-    # else
-    #   head :unauthorized unless api_key
-    # end
   end
 end

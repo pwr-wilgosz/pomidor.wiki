@@ -1,5 +1,6 @@
 class ChangeColumnDurationInTasks < ActiveRecord::Migration
   def change
-    change_column :tasks, :duration, :integer
+    remove_column :tasks, :duration, :datetime
+    add_column :tasks, :duration, :integer
   end
 end

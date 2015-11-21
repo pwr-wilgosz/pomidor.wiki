@@ -1,11 +1,20 @@
 Rails.application.routes.draw do
   devise_for :users
+  post '/login', to: 'sessions#create'
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
   # You can have the root of your site routed with "root"
 
-  root 'lists#index'
+  devise_scope :user do
+    authenticated :user do
+      root 'lists#index', as: :root
+    end
+
+    unauthenticated do
+      root 'devise/sessions#new', as: :unauthenticated_root
+    end
+  end
 
   resources :lists do
     resources :tasks
@@ -15,4 +24,5 @@ Rails.application.routes.draw do
   # get "/signout" => "sessions#destroy", :as => :signout
 
   # get "*path", to: 'application#not_found'
+
 end

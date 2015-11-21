@@ -22,7 +22,7 @@
       .row
         #quarter-1.col-lg-6.matrix-quarter
           - @q1_tasks.each do |task|
-            .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            .task-wrapper style="top:#{task.y}px;left:#{task.x}px;"
                 span class="label label-#{Task.random_label}"
                   = task.name
                   = link_to edit_list_task_path(@list, task) do
@@ -32,7 +32,7 @@
 
         #quarter-2.col-lg-6.matrix-quarter
           - @q2_tasks.each do |task|
-            .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            .task-wrapper style="top:#{task.y}px;left:#{task.x}px;"
                 span class="label label-#{Task.random_label}"
                   = task.name
                   = link_to edit_list_task_path(@list, task) do
@@ -43,7 +43,7 @@
       .row
         #quarter-3.col-lg-6.matrix-quarter
           - @q3_tasks.each do |task|
-            .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            .task-wrapper style="top:#{task.y}px;left:#{task.x}px;"
                 span class="label label-#{Task.random_label}"
                   = task.name
                   = link_to edit_list_task_path(@list, task) do
@@ -53,7 +53,7 @@
 
         #quarter-4.col-lg-6.matrix-quarter
           - @q4_tasks.each do |task|
-            .task-wrapper style="top:#{task.y}px;left:#{task.y}px;"
+            .task-wrapper style="top:#{task.y}px;left:#{task.x}px;"
                 span class="label label-#{Task.random_label}"
                   = task.name
                   = link_to edit_list_task_path(@list, task) do

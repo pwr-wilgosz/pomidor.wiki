@@ -40,7 +40,7 @@ class TasksController < ApplicationController
 
   def destroy
     @task.destroy
-    respond_with(@task)
+    respond_with(@list)
   end
 
   private
