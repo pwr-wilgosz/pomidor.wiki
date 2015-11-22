@@ -23,17 +23,19 @@ Wymagane argumenty
         {
             "tasks_count": 9,
             "tasks": [
-                      {
-                        "id: 1,
-                        "title: "Task 1",
-                        "identifier": "serv_cklsjef323sd3",
-                        "description": "Sample Text",
-                        "priority": 3,
-                        "duration": 2, 
-                        "position_x": 12,
-                        "position_y": 84
-                      }
-                    ]        
+              {
+                "id" => task.id,
+                "name" => task.name,
+                "list_id" => task.list_id,
+                "priority"=>1,
+                "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+                "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+                "identifier" => task.identifier,
+                "x"=>task.x,
+                "y"=>task.y,
+                "duration" => task.duration
+              }
+            ]        
         }
 
 ### Pobranie pojedynczego zadania:
@@ -53,23 +55,30 @@ Wymagane argumenty
 
 **Odpowiedzi:**
 
-* Poprawna (200) - zwracana jest pojedyncza lista wraz z tablicą zadań.
+* Poprawna (200) - zwracane jest pojedyncze zadanie.
 
         {
-            "task": [
-                      {
-                        "id: 1,
-                        "title: "Task 1",
-                        "identifier": "serv_cklsjef323sd3",
-                        "description": "Sample Text",
-                        "priority": 3,
-                        "duration": 2, 
-                        "position_x": 12,
-                        "position_y": 84
-                      }
-            ]
+          "task" => {
+            "id" => task.id,
+            "name" => task.name,
+            "list_id" => task.list_id,
+            "priority"=>1,
+            "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+            "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+            "identifier" => task.identifier,
+            "x"=>task.x,
+            "y"=>task.y,
+            "duration" => task.duration,
+            "list" => {
+              "id"=>list.id,
+              "name"=>list.name,
+              "identifier"=>list.identifier,
+              "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
+              "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
+              "user_id"=>list.user_id
+            }
+          }
         }
-
 
 ## Tworzenie zadania
 
@@ -82,24 +91,33 @@ Wymagane argumenty
 
 **Statuses:**
 
-* 200 - ok
+* 201 - created
 * 403 - forbidden
 * 406 - not acceptable - validation error
 
 **Odpowiedzi:**
 
-* Correct (200)
+* Correct (201)
 
         {
-                      "message": "Congratulations! You have added a new task: %{name}",
-                      {
-                        "id: 1,
-                        "title: "Task 1",
-                        "identifier": "serv_cklsjef323sd3",
-                        "description": "Sample Text",
-                        "priority": 3,
-                        "duration": 2, 
-                        "position_x": 12,
-                        "position_y": 84
-                      }
+          "task" => {
+            "id" => task.id,
+            "name" => task.name,
+            "list_id" => task.list_id,
+            "priority"=>1,
+            "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+            "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+            "identifier" => task.identifier,
+            "x"=>task.x,
+            "y"=>task.y,
+            "duration" => task.duration,
+            "list" => {
+              "id"=>list.id,
+              "name"=>list.name,
+              "identifier"=>list.identifier,
+              "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
+              "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
+              "user_id"=>list.user_id
+            }
+          }
         }
