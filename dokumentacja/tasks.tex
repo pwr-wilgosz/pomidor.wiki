@@ -1,0 +1,142 @@
+\subsection{Pobranie zadań danej listy:}
+
+Założenie jest takie, że każdy użytkownik ma dostęp wyłącznie do swoich zadań.
+
+
+\begin{lstlisting}
+  GET http://tomato-cal.herokuapp.com/lists/1/tasks?access_token="abc23@klj1309"
+\end{lstlisting}
+
+
+Wymagane argumenty
+\begin{itemize}
+  \item access\_token - token identyfikujący użytkownika
+  \item list\_id - identyfikacja listy
+\end{itemize}
+
+Statusy:
+\begin{itemize}
+  \item 200 - ok
+  \item 403 - not authorized
+\end{itemize}
+
+\subsubsection{Odpowiedzi:}
+
+Poprawna (200) - zwracana jest tablica zadań
+
+\begin{lstlisting}
+  {
+    "tasks_count": 9,
+    "tasks": [
+      {
+        "id" => task.id,
+        "name" => task.name,
+        "list_id" => task.list_id,
+        "priority"=>1,
+        "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+        "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+        "identifier" => task.identifier,
+        "x"=>task.x,
+        "y"=>task.y,
+        "duration" => task.duration
+      }
+    ]
+  }
+\end{lstlisting}
+
+\subsection{Pobranie pojedynczego zadania:}
+
+\begin{lstlisting}
+    GET http://tomato-cal.herokuapp.com/lists/1/tasks/1?access_token="abc23@klj1309"
+\end{lstlisting}
+
+Wymagane argumenty
+\begin{itemize}
+  \item access\_token - token identyfikujący użytkownika
+  \item list\_id - id identyfikujące daną listę
+  \item id - id identyfikujące dane zadanie
+\end{itemize}
+
+Statusy:
+\begin{itemize}
+  \item 200 - ok
+  \item 403 - not authorized
+\end{itemize}
+
+\subsubsection{Odpowiedzi:}
+
+Poprawna (200) - zwracane jest pojedyncze zadanie.
+
+\begin{lstlisting}
+  {
+    "task" => {
+      "id" => task.id,
+      "name" => task.name,
+      "list_id" => task.list_id,
+      "priority"=>1,
+      "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+      "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+      "identifier" => task.identifier,
+      "x"=>task.x,
+      "y"=>task.y,
+      "duration" => task.duration,
+      "list" => {
+        "id"=>list.id,
+        "name"=>list.name,
+        "identifier"=>list.identifier,
+        "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
+        "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
+        "user_id"=>list.user_id
+      }
+    }
+  }
+\end{lstlisting}
+
+
+\subsection{Tworzenie zadania}
+
+\begin{lstlisting}
+    POST http://tomato-cal.herokuapp.com/lists/1/tasks.json
+\end{lstlisting}
+
+Wymagane argumenty
+\begin{itemize}
+  \item access\_token - token identyfikujący użytkownika
+  \item title - unikalny tytuł
+  \item list\_id - identifikator listy
+\end{itemize}
+
+Statusy:
+\begin{itemize}
+  \item 201 - created
+  \item 403 - forbidden
+  \item 406 - not acceptable - validation error
+\end{itemize}
+
+\subsubsection{Odpowiedzi:}
+
+Poprawna (201)
+\begin{lstlisting}
+  {
+    "task" => {
+      "id" => task.id,
+      "name" => task.name,
+      "list_id" => task.list_id,
+      "priority"=>1,
+      "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
+      "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+      "identifier" => task.identifier,
+      "x"=>task.x,
+      "y"=>task.y,
+      "duration" => task.duration,
+      "list" => {
+        "id"=>list.id,
+        "name"=>list.name,
+        "identifier"=>list.identifier,
+        "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
+        "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
+        "user_id"=>list.user_id
+      }
+    }
+  }
+\end{lstlisting}
