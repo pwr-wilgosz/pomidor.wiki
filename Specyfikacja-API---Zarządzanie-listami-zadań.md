@@ -69,7 +69,7 @@ Wymagane argumenty
                     "tasks": [
                       {
                         "id: 1,
-                        "title: "Task 1",
+                        "name: "Task 1",
                         "identifier": "serv_cklsjef323sd3",
                         "description": "Sample Text",
                         "priority": 3,
@@ -89,7 +89,7 @@ Wymagane argumenty
 Wymagane argumenty
 
 * access_token - token identyfikujący użytkownika
-* title - unikalny tytuł
+* name - unikalny tytuł
 
 **Statuses:**
 
@@ -99,17 +99,23 @@ Wymagane argumenty
 
 **Odpowiedzi:**
 
-* Correct (200)
+* Correct (201)
 
-            {
-                "message": "Congratulations! You have added a new List: %{name}",
+          {
+            "list":
                 {
                     "id": 1,
                     "user_id": 1,
+                    "user": {
+                      "id"=>1, 
+                      "created_at"=>"2015-11-22T15:47:22.701Z", 
+                      "updated_at"=>"2015-11-22T15:47:22.768Z",
+                      "email"=>"email1@example.com"
+                    }
                     "name": "This is sample list",
                     "identifier": "serv_cklsjef323sd3"
                     "created_at": "2013-05-30T13:47:41Z",
                     "updated_at": "2013-05-30T13:47:41Z"
                     "tasks": []
                 }
-            }
+          }
