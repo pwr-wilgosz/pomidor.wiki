@@ -1,18 +1,16 @@
 class TasksController < ApplicationController
   load_resource :list
-  load_resource :task, through: :list
-  before_action :set_task, only: [:show, :edit, :update, :destroy]
+  load_and_authorize_resource :task, through: :list
 
   respond_to :html
 
   def index
     @tasks = @list.tasks.all
-    @q1_tasks = @list.tasks.quarter1
-    @q2_tasks = @list.tasks.quarter2
-    @q3_tasks = @list.tasks.quarter3
-    @q4_tasks = @list.tasks.quarter4
 
-    respond_with(@tasks)
+    respond_to do |format|
+      format.html
+      format.json { render json: { tasks_count: @list.tasks.count, tasks: @tasks } }
+    end
   end
 
   def show
@@ -44,11 +42,8 @@ class TasksController < ApplicationController
   end
 
   private
-    def set_task
-      @task = Task.find(params[:id])
-    end
 
-    def task_params
-      params.require(:task).permit(:name, :list_id, :duration, :priority, :x, :y)
-    end
+  def task_params
+    params.require(:task).permit(:name, :list_id, :duration, :priority, :x, :y)
+  end
 end

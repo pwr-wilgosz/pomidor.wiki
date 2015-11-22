@@ -75,7 +75,7 @@ RSpec.describe ListsController, type: :controller do
 
     it "should show user's list when authorized" do
       get :show, access_token: user.access_token, format: :json, id: list.id
-      p json
+
       expect(json).to eq(
         {
           "list" => {
