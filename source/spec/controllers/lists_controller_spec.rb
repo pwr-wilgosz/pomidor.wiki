@@ -8,7 +8,7 @@ RSpec.describe ListsController, type: :controller do
     before { 5.times { create :list, user: user } }
 
     context 'when wrong token' do
-      subject { get :index, access_token: "wrong_token", page: 1, per_page: 2, format: :json }
+      subject { get :index, access_token: "wrong_token", format: :json }
 
       it "should return not authorized" do
         subject
@@ -56,48 +56,82 @@ RSpec.describe ListsController, type: :controller do
     end
   end
 
-#   # describe "GET #show" do
-#   #   let(:list) { user.lists.create(FactoryGirl.attributes_for(:list)) }
+  describe "GET #show" do
+    let(:list) { create :list, user: user }
+    let(:another_list) { create :list, user: create(:user) }
 
-#   #   before do
-#   #     get :show, access_token: user.api_key.access_token, format: :json, id: list.id
-#   #   end
+    it "should not show list when not authorized" do
+      get :show, access_token: "wrong token", format: :json, id: list.id
 
-#   #   it { expect(response.status).to eq 200 }
-#   #   it { expect(json["list"]["name"]).to eq(user.lists.first.name) }
-#   # end
+      expect(json).to eq({ "status" => 403, "message" => "You are not authorized to access this resource"})
 
-#   # describe "POST #create"do
-#   #   context "with authorization" do
-#   #     context "with valid attributes" do
-#   #       it "creates a new list", pending: true  do
-#   #         expect{
-#   #           post :create, access_token: user.api_key.access_token, list: FactoryGirl.attributes_for(:list), format: :json
-#   #         }.to change(List, :count).by(1)
-#   #       end
+    end
 
-#   #       before do
-#   #         # post :create, access_token: user.api_key.access_token, list: FactoryGirl.attributes_for(:list), format: :json
-#   #       end
+    it "should not show other user's list when authorized" do
+      get :show, access_token: user.access_token, format: :json, id: another_list.id
 
-#   #       it { expect(json["list"]["name"]).to eq(user.lists.first.name) }
-#   #     end
+      expect(json).to eq({ "status" => 403, "message" => "You are not authorized to access this resource"})
+    end
 
-#   #     context "with invalid attributes" do
-#   #       it "does not save the new list" do
-#   #         expect{
-#   #           post :create, access_token: user.api_key.access_token, list: {anchor: 'anchor'}, format: :json
-#   #         }.to_not change(List, :count)
-#   #       end
-#   #     end
-#   #   end
+    it "should show user's list when authorized" do
+      get :show, access_token: user.access_token, format: :json, id: list.id
+      p json
+      expect(json).to eq(
+        {
+          "list" => {
+            "id" => list.id,
+            "name" => list.name,
+            "identifier" => list.identifier,
+            "created_at" => list.created_at.strftime("%FT%T.%3NZ"),
+            "updated_at" => list.updated_at.strftime("%FT%T.%3NZ"),
+            "user_id" => user.id,
+            "user" => {
+              "id" => user.id,
+              "created_at" => user.created_at.strftime("%FT%T.%3NZ"),
+              "updated_at" => user.reload.updated_at.strftime("%FT%T.%3NZ"),
+              "email" => user.email
+            },
+            "tasks" => []
+            }
+          })
+    end
+  end
 
-#   #   context "without authorization" do
-#   #     it "creates a new list" do
-#   #       post :create, access_token: "wrong_token", list: FactoryGirl.attributes_for(:list), format: :json
-#   #       expect(response.status).to eq 401
-#   #     end
-#   #   end
-#   # end
+  describe "POST #create"do
+    context "with authorization" do
+
+      it "creates a new list" do
+        expect{ post :create, access_token: user.access_token, list: { name: 'test' }, format: :json
+        }.to change(List, :count).by(1)
+        list = List.last
+        expect(list.name).to eq 'test'
+        expect(list.user).to eq user
+        expect(json).to eq({
+          "list" => {
+            "id" => list.id,
+            "name" => list.name,
+            "identifier" => list.identifier,
+            "created_at" => list.created_at.strftime("%FT%T.%3NZ"),
+            "updated_at" => list.updated_at.strftime("%FT%T.%3NZ"),
+            "user_id" => user.id,
+            "user" => {
+              "id" => user.id,
+              "created_at" => user.created_at.strftime("%FT%T.%3NZ"),
+              "updated_at" => user.reload.updated_at.strftime("%FT%T.%3NZ"),
+              "email" => user.email
+            },
+            "tasks" => []
+            }
+          })
+      end
+    end
+
+    it "should not create list when not authorized" do
+      expect{post :create, access_token: "wrong_token", list: { name: 'Test'}, format: :json}.not_to change{List.count}
+
+      expect(json).to eq({ "status" => 403, "message" => "You are not authorized to access this resource"})
+
+    end
+  end
 end
 

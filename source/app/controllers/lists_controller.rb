@@ -3,7 +3,7 @@ class ListsController < ApplicationController
   load_and_authorize_resource :list
 
   def index
-    @lists = @lists.where(user_id: current_user)
+    @lists = @lists.where(user_id: current_user.id)
     lists_count = @lists.count
     @lists = @lists.page(current_page).per(per_page)
     respond_to do |format|
@@ -31,8 +31,7 @@ class ListsController < ApplicationController
   end
 
   def create
-    @list = current_user.create_list(list_params)
-    # @list.update_attributes(user_id: ApiKey.find_by_access_token(params[:access_token]).user.id)
+    @list = current_user.lists.create(list_params)
 
     respond_with @list, serializer: ListSerializer
   end

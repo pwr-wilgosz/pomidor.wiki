@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
-  post '/login', to: 'sessions#create'
+  post '/login(.:format)', to: 'sessions#create'
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
