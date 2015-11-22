@@ -24,16 +24,16 @@ Wymagane argumenty
             "tasks_count": 9,
             "tasks": [
               {
-                "id" => task.id,
-                "name" => task.name,
-                "list_id" => task.list_id,
-                "priority"=>1,
-                "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
-                "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+                "id" => 1,
+                "name" => "Test task",
+                "priority"=> 1,
+                "created_at"=>"2015-11-22T15:47:22.701Z", 
+                "updated_at"=>"2015-11-22T15:47:22.768Z",
                 "identifier" => task.identifier,
-                "x"=>task.x,
-                "y"=>task.y,
-                "duration" => task.duration
+                "x"=> 104,
+                "y"=> 45,
+                "duration" => 3,
+                "list_id" => 1
               }
             ]        
         }
@@ -59,23 +59,23 @@ Wymagane argumenty
 
         {
           "task" => {
-            "id" => task.id,
-            "name" => task.name,
-            "list_id" => task.list_id,
-            "priority"=>1,
-            "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
-            "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+            "id" => 1,
+            "name" => "Test task",
+            "priority"=> 1,
+            "created_at"=>"2015-11-22T15:47:22.701Z",
+            "updated_at"=>"2015-11-22T15:47:22.768Z",
             "identifier" => task.identifier,
-            "x"=>task.x,
-            "y"=>task.y,
-            "duration" => task.duration,
+            "x"=> 104,
+            "y"=> 45,
+            "duration" => 3,
+            "list_id" => 1,
             "list" => {
-              "id"=>list.id,
-              "name"=>list.name,
-              "identifier"=>list.identifier,
-              "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
-              "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
-              "user_id"=>list.user_id
+              "id"=>1,
+              "name"=>"Test list",
+              "identifier"=>"serv_13llzyI2k",
+              "created_at"=>"2015-11-22T15:47:22.701Z",
+              "updated_at"=>"2015-11-22T15:47:22.768Z",
+              "user_id"=>1
             }
           }
         }
@@ -101,23 +101,23 @@ Wymagane argumenty
 
         {
           "task" => {
-            "id" => task.id,
-            "name" => task.name,
-            "list_id" => task.list_id,
-            "priority"=>1,
-            "created_at" => task.created_at.strftime("%FT%T.%3NZ"),
-            "updated_at" => task.updated_at.strftime("%FT%T.%3NZ"),
+            "id" => 1,
+            "name" => "Test task",
+            "priority"=> 1,
+            "created_at"=>"2015-11-22T15:47:22.701Z",
+            "updated_at"=>"2015-11-22T15:47:22.768Z",
             "identifier" => task.identifier,
-            "x"=>task.x,
-            "y"=>task.y,
-            "duration" => task.duration,
+            "x"=> 104,
+            "y"=> 45,
+            "duration" => 3,
+            "list_id" => 1,
             "list" => {
-              "id"=>list.id,
-              "name"=>list.name,
-              "identifier"=>list.identifier,
-              "created_at"=>list.created_at.strftime("%FT%T.%3NZ"),
-              "updated_at"=>list.updated_at.strftime("%FT%T.%3NZ"),
-              "user_id"=>list.user_id
+              "id"=>1,
+              "name"=>"Test list",
+              "identifier"=>"serv_13llzyI2k",
+              "created_at"=>"2015-11-22T15:47:22.701Z",
+              "updated_at"=>"2015-11-22T15:47:22.768Z",
+              "user_id"=>1
             }
           }
         }
