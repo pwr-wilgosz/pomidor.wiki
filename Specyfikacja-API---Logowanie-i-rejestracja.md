@@ -6,9 +6,8 @@
 
 **Wymagane parametry:**
 
-* user:
-  * email
-  * password
+* email
+* password
 
 **Statusy odpowiedzi:**
 
