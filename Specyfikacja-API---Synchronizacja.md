@@ -1,7 +1,7 @@
 Aby zsynchronizować bazy, należy wykonać zapytanie:
 
 ```
-    POST http://tomato-cal.herokuapp.com/sync
+    GET http://tomato-cal.herokuapp.com/sync
 ```
 
 **Wymagane argumenty:**
